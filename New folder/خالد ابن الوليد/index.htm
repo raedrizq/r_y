@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>أحمد بكر زيدان | الأمين العام</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f4f6f8;
+  --text:#111;
+  --card:#fff;
+  --main:#0a6cff;
+}
+[data-theme="dark"]{
+  --bg:#0f1115;
+  --text:#eaeaea;
+  --card:#1c1f26;
+  --main:#4da3ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Tahoma",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:20px;
+  transition:.4s;
+  animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+header{
+  text-align:center;
+  margin-bottom:30px;
+}
+.profile{
+  width:150px;
+  height:150px;
+  margin:auto;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid var(--main);
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.profile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+button{
+  background:var(--main);
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:6px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.card{
+  background:var(--card);
+  margin-bottom:12px;
+  border-radius:10px;
+  border-right:5px solid var(--main);
+  cursor:pointer;
+  padding:16px;
+  font-weight:bold;
+  transition:.3s;
+}
+.card:hover{
+  transform:scale(1.02);
+}
+.content{
+  display:none;
+  background:var(--card);
+  padding:16px;
+  border-radius:0 0 10px 10px;
+  margin-bottom:12px;
+  animation:slide .5s ease;
+}
+@keyframes slide{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1}
+}
+.typing{
+  font-family:monospace;
+  white-space:pre-wrap;
+  min-height:70px;
+}
+
+footer{
+  margin-top:30px;
+  text-align:center;
+  font-size:13px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="profile">
+    <img src="https://via.placeholder.com/300x300.png?text=Ahmed+Zidan" alt="Ahmed Bakr Zidan">
+  </div>
+  <h2>أحمد بكر زيدان</h2>
+  <p>الأمين العام للغرفة التجارية بالمدينة المنورة</p>
+  <button id="theme">🌙 / ☀</button>
+</header>
+
+<div class="card" data-key="birth">📌 النشأة والبدايات</div>
+<div class="content"><div class="typing" id="birthText"></div></div>
+
+<div class="card" data-key="career">🏢 المسيرة المهنية</div>
+<div class="content"><div class="typing" id="careerText"></div></div>
+
+<div class="card" data-key="achievements">🏆 الإنجازات</div>
+<div class="content"><div class="typing" id="achievementsText"></div></div>
+
+<div class="card" data-key="vision">🚀 الرؤية المستقبلية</div>
+<div class="content"><div class="typing" id="visionText"></div></div>
+
+<footer>
+© 2026 | مشروع ويب تعليمي – جاهز لـ GitHub Pages
+</footer>
+
+<script>
+/* Dark Mode */
+document.getElementById("theme").onclick=()=>{
+  document.body.dataset.theme=
+  document.body.dataset.theme==="dark"?"":"dark";
+};
+
+/* Data */
+const data={
+birth:
+`وُلد أحمد بكر زيدان في المملكة العربية السعودية،
+ونشأ في بيئة عززت القيم القيادية والعمل المؤسسي
+منذ مراحل مبكرة من حياته.`,
+
+career:
+`تنقّل بين عدة مناصب إدارية وتنفيذية،
+حتى تولّى منصب الأمين العام للغرفة التجارية بالمدينة المنورة،
+ليقود الجهاز التنفيذي ويشرف على تطوير الخدمات.`,
+
+achievements:
+`• تحسين الحوكمة المؤسسية
+• دعم قطاع الأعمال
+• تعزيز الاستثمار المحلي
+• المساهمة في تحقيق رؤية 2030`,
+
+vision:
+`يسعى إلى جعل الغرفة منصة اقتصادية مؤثرة،
+تواكب التحول الرقمي،
+وتدعم الابتكار وريادة الأعمال في المدينة المنورة.`
+};
+
+/* Accordion + Typewriter */
+document.querySelectorAll(".card").forEach(card=>{
+  card.onclick=()=>{
+    document.querySelectorAll(".content").forEach(c=>c.style.display="none");
+    const content=card.nextElementSibling;
+    content.style.display="block";
+    type(card.dataset.key);
+  };
+});
+
+function type(key){
+  const el=document.getElementById(key+"Text");
+  el.innerHTML="";
+  let i=0,txt=data[key];
+  (function t(){
+    if(i<txt.length){
+      el.innerHTML+=txt.charAt(i++);
+      setTimeout(t,30);
+    }
+  })();
+}
+</script>
+
+</body>
+</html>
